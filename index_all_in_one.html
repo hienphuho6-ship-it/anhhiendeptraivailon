@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thư Chúc Trung Thu  💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+    :root {
+        --color-env: #FFB7C5;
+        --color-env2: #ff9aad;
+        --color-flap: #ff8da1;
+        --color-bg: #ed7fca;
+        --color-heart: #ff85a2;
+        --color-sparkle: #fff;
+        --wax-red: #c04040;
+    }
+    body {
+        background-image: url('https://i.imgur.com/tyxG0VN.jpeg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        user-select: none;
+        cursor: auto;
+    }
+    .envlope-wrapper {
+        height: 380px;
+        margin-top: 50px;
+        animation: float 3s ease-in-out infinite;
+    }
+    #envelope {
+        position: relative;
+        width: 380px;
+        height: 240px;
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+        margin: 0 auto;
+        top: 150px;
+        background-color: var(--color-flap);
+        box-shadow: 0 4px 20px rgba(0,0,0,.1);
+        cursor: pointer;
+    }
+    .front {
+        position: absolute;
+        width: 0;
+        height: 0;
+        z-index: 3;
+    }
+    .flap {
+        border-left: 190px solid transparent;
+        border-right: 190px solid transparent;
+        border-bottom: 92px solid transparent;
+        border-top: 150px solid var(--color-flap);
+        transform-origin: top;
+        pointer-events: none;
+    }
+    .pocket {
+        border-left: 190px solid var(--color-env);
+        border-right: 190px solid var(--color-env);
+        border-bottom: 90px solid var(--color-env2);
+        border-top: 150px solid transparent;
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+    }
+    .letter {
+        position: relative;
+        background-color: #e0d9dd;
+        width: 95%;
+        margin: 0 auto;
+        height: 95%;
+        top: 0%;
+        border-radius: 6px;
+        box-shadow: 0 2px 26px rgba(0,0,0,.08);
+        padding: 15px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    .letter:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-image: linear-gradient(180deg, 
+            rgba(255,255,255,0.00) 25%, 
+            rgba(255,231,236,0.70) 55%, 
+            rgba(255,231,236,1.00) 100%);
+        pointer-events: none;
+    }
+    .message {
+        position: relative;
+        z-index: 2;
+        font-family: 'Pacifico', cursive;
+        color: #d46a84;
+        text-align: center;
+        line-height: 1.4;
+        padding: 5px;
+        height: 100%;
+        overflow-y: auto;
+    }
+    .message p {
+        margin: 10px 0;
+        font-size: 1.4em;
+        text-shadow: 0 2px 3px rgba(0,0,0,0.1);
+    }
+    .lyric-page {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+    .lyric-page.active {
+        display: block;
+        opacity: 1;
+    }
+    .open .flap { transform: rotateX(180deg); transition: transform 0.4s ease, z-index 0.6s; z-index: 1; }
+    .close .flap { transform: rotateX(0deg); transition: transform 0.4s 0.6s ease, z-index 1s; z-index: 5; }
+    .open .letter { transform: translateY(-60px) rotate(-2deg); transition: transform 0.4s 0.6s ease, z-index 0.6s; z-index: 2; }
+    .controls { text-align: center; margin-top: 50px; }
+    .controls button {
+        font-weight: 600; transition: all 0.3s ease;
+        background-color: var(--color-env); border: 2px solid var(--color-env2);
+        border-radius: 20px; color: white; padding: 12px 25px; margin: 10px;
+        font-size: 16px; cursor: pointer; box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        font-family: Arial, sans-serif;
+    }
+    .controls button:hover { background-color: var(--color-env2); transform: translateY(-3px) scale(1.05); box-shadow: 0 7px 25px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+    <div class="envlope-wrapper">
+        <div id="envelope" class="close">
+            <div class="wax-seal"></div>
+            <div class="front flap"></div>
+            <div class="front pocket"></div>
+            <div class="letter">
+                <div class="message">
+                    <div class="lyric-page active" id="page1"><p>Gửi Trân Mặp Thù Lù của Anh❤️ </p></div>
+                    <div class="lyric-page" id="page2"><p>Anh viết thư này là để chúc Tung Thu cho Mặp nè,</p></div>
+                    <div class="lyric-page" id="page3"><p>Thời gian qua Mặp làm anh thấy thất vọng và hận Mặp lắm.</p></div>
+                    <div class="lyric-page" id="page4"><p>Nhưng anh tin gấu sẽ không bao giờ làm vậy với anh nữa,</p></div>
+                    <div class="lyric-page" id="page5"><p>Mình cùng nhau bỏ qua quá khứ để xây lại căn nhà tình yêu nha :>.</p></div>
+                    <div class="lyric-page" id="page6"><p>Trung Thu này anh không đi lụm lồng đèn cho Mặp được rùi 😢</p></div>
+                    <div class="lyric-page" id="page7"><p>Mặp đừng buồn vì anh không có quà cho Mặp nha .</p></div>
+                    <div class="lyric-page" id="page8"><p>Do tui phải tiết kiệm để lo cuộc sống sinh viên dưới này nữa 😢,</p></div>
+                    <div class="lyric-page" id="page9"><p>Đừng vì sĩ diện mà bỏ 1 người thương mình nghe chưa.</p></div>
+                    <div class="lyric-page" id="page10"><p>Trung Thu này anh chúc Mặp học giỏi nghe chưa,</p></div>
+                    <div class="lyric-page" id="page11"><p>Mi là mi lì như trâu á ❤️‍🔥.</p></div>
+                    <div class="lyric-page" id="page12"><p>Lo học giỏi đi tết về tui có quà cho ✨ </p></div>
+                    <div class="lyric-page" id="page13"><p>Còn Học NGU thì cho đi Bốc Cứt Nghe chưa,</p></div>
+                    <div class="lyric-page" id="page14"><p>ANH YÊU EM TRÂN MẶP CỦA ANH ❤️ .</p></div>
+                    <div class="lyric-page" id="page15"><p>Con Mà lì lì Thúi Thúi :> </p></div>
+                    <div class="lyric-page" id="page16"><p>Nhưng trong mắt anh, Em là duy nhất 💯.</p></div>
+                    <div class="lyric-page" id="page17"><p>Hết Thư GÒi zị nha iuuuuuu ❤️ </p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="controls">
+        <button id="openBtn">Mở</button>
+        <button id="resetBtn" style="display: none;">Đóng</button>
+    </div>
+    <audio id="sound" loop>
+        <source src="https://filesamples.com/samples/audio/mp3/sample3.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+    $(document).ready(function () {
+      const envelope = $('#envelope');
+      const openBtn = $("#openBtn");
+      const resetBtn = $("#resetBtn");
+      let currentPage = 1;
+      const totalPages = 17;
+      let isOpen = false;
+
+      envelope.on('click', function () { if (isOpen) nextLyric(); });
+
+      openBtn.on('click', function () {
+          envelope.removeClass("close").addClass("open");
+          isOpen = true; openBtn.hide(); resetBtn.show();
+          playAudioOnce();
+      });
+
+      resetBtn.on('click', function () {
+          envelope.removeClass("open").addClass("close");
+          isOpen = false;
+          setTimeout(function () {
+              currentPage = 1; updateActivePage();
+              resetBtn.hide(); openBtn.show();
+          }, 600);
+      });
+
+      function nextLyric() {
+          currentPage = currentPage < totalPages ? currentPage + 1 : 1;
+          updateActivePage();
+      }
+      function updateActivePage() {
+          $(".lyric-page").removeClass("active");
+          $("#page" + currentPage).addClass("active");
+      }
+    });
+
+    const openBtn = document.getElementById("openBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const envelope = document.getElementById("envelope");
+    const audio = document.getElementById("sound");
+    let hasPlayed = false;
+
+    function playAudioOnce() {
+        if (!hasPlayed) {
+            audio.play().then(() => { hasPlayed = true; })
+            .catch((e) => { console.log("Không thể phát nhạc:", e); });
+        }
+    }
+    </script>
+</body>
+</html>
